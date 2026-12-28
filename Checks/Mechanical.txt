@@ -1,0 +1,14 @@
+KiCad v1.1  |  32/32 expected footprint centres agree (incl. 8 screw holes); board thickness 1.6 mm.
+5 STL files  |  all closed, consistent positive volume, manifold, print orientation Z-min = 0.
+8 fastener stacks  |  Ø6.1 head, Ø3.1 body and Ø2.56 pilot gauge clear; M3x16 nominal thread depth 7.4 mm, blind bore 8.5 mm.
+7 keys  |  18 x 18 mm outer sweep clear over 4 mm travel. Nominal switch check at 3 stroke positions includes a 6.25 mm centre well; real parts still require a press test.
+Service  |  BOOT left and RESET right: pitch 9, bore 3.8, mouth 5.0 mm. Diameter 3.60 through-gauges clear. Blunt printed 2.4 mm pin passes through with ±0.45 mm lateral offset, at contact and +0.35 mm depth.
+Grooves  |  five recessed paths, depth 0.40, roof remaining 1.60 mm at the test sections.
+Seven_MX_C.3mf  |  6 main keys + separate white Esc, 7 meshes.
+All six-key 3MF layouts  |  transparent violet, ice blue x4 (#6CC7E9), rose.
+100 mm fader  |  Swept 18.5 x 1.5 T bar and 24 x 12.4 cap clear; nominal vertical clearance 0.90 mm.
+Connector  |  nominal 16 x 8 plug envelope and both button bodies clear. Check actual plug & header height.
+R1, JP1 and 7 x 3.5 x 8.4 ceramic capacitor clearance envelope passed.
+LED envelope  |  3.4 x 2.2 x 4.2 mm at Z=6.0, check actual MX light holes & height before soldering.
+Fader  |  centered 9-T slot, nine 0.88 x 8.4 x 0.50 mm channels, nominal roof 2.40 mm.
+Nominal geometry only. Switch, LED pocket, headers and cap press fit need physical tests.

@@ -3,11 +3,11 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(property "Reference" "R1"
+	(property "Reference" "R7"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d88efb05-9043-4a68-a0e0-b329ece440d4")
+		(uuid "fba24d01-4c30-406d-b6c2-8f1d0f432d17")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -15,11 +15,11 @@
 			)
 		)
 	)
-	(property "Value" "1k"
+	(property "Value" "150R"
 		(at 0 1 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d540abe6-eb9f-4648-b1ed-965e13721eaa")
+		(uuid "1fadf75c-09f4-4b93-9cb0-1d81cb200f15")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "3c8571a3-caaf-4815-ab4c-12661ce86f58")
+		(uuid "47c91d27-0184-4519-99fe-5feb721550d0")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -43,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c2c81470-114d-4ce2-8a8d-8dbfb45c628e")
+		(uuid "17a8b583-fb8e-4474-9374-7b875f3b5678")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -55,7 +55,7 @@
 		(at 0 2 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ea6e3515-e952-46ce-9626-c2210324add1")
+		(uuid "f770a24a-5353-4e75-9181-a9dba9ceb9bd")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -73,7 +73,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "5f6a5882-48d9-402a-92f1-9e8a9297a8f2")
+		(uuid "96ca3f6a-03c6-4ec7-9bde-9fb4218f347e")
 	)
 	(fp_rect
 		(start -3 -1.15)
@@ -84,7 +84,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "93d46ca1-61dd-4904-b8b9-fd7fb93d2377")
+		(uuid "077d921d-67d3-4c3c-91ad-b6a2530d82b3")
 	)
 	(pad "1" thru_hole circle
 		(at -3.81 0)
@@ -92,7 +92,7 @@
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "52db86aa-dcfb-4509-a6d7-07e1d35583eb")
+		(uuid "9747935a-6c50-40dc-86b9-cf1b1916b2a4")
 	)
 	(pad "2" thru_hole circle
 		(at 3.81 0)
@@ -100,7 +100,7 @@
 		(drill 0.9)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "525a6577-5e38-40ac-889e-c478efe65665")
+		(uuid "b905e006-ebcf-4ea5-a308-4e6b4e46a619")
 	)
 	(embedded_fonts no)
 )

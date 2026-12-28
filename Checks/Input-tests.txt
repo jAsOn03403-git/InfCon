@@ -1,3 +1,7 @@
 PASS  Stationary ADC with +/-7 LSB ripple and startup at mid-stroke
 PASS  Direction, HID clamp and draining queued motion in both directions
-PASS  Six simultaneous presses, 4 ms debounce and timer wrap
+PASS  Seven simultaneous presses, 4 ms debounce and timer wrap
+PASS  128 SDFJKL + Escape combinations, 9-byte keyboard report, guard bytes
+PASS  Offline test UI, 128 simulated key states and reset on blur
+PASS  UF2 payload matches build binary, keyboard HID descriptor and GP pin array
+Host tests only. Physical USB enumeration, LED behavior and gameplay have not been verified.

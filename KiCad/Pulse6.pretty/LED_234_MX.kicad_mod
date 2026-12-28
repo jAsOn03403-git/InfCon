@@ -1,0 +1,95 @@
+(footprint "LED_234_MX"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "D6"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1504dd55-f5a4-4578-a102-7e63a80f0588")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "White 234"
+		(at 0 1 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "82cf352b-74be-4aaf-bbe9-8d62ee609deb")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bb680d57-2518-4797-9dfe-6e706b9edeef")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a7709b13-8b9b-4147-9764-0fc4a16f0961")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" ""
+		(at 0 2 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "82b5a989-f44e-4868-bbf9-e38be930c835")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -1.6 -1)
+		(end 1.6 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "713c06c5-36c8-4ee0-b037-66697274026a")
+	)
+	(pad "1" thru_hole rect
+		(at -1.27 0)
+		(size 1.75 1.75)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5d2cc83c-a342-49b6-af4b-f0c740d6f716")
+	)
+	(pad "2" thru_hole circle
+		(at 1.27 0)
+		(size 1.75 1.75)
+		(drill 0.95)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1dadbb68-1a05-467d-a17c-9eed83c07371")
+	)
+	(embedded_fonts no)
+)

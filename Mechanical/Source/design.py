@@ -1,4 +1,4 @@
-"""PULSE 06 / R2.0 • print geometry, mm. Datum = centre, component face of PCB.
+"""PULSE 06 / v1.1 • print geometry, mm. Datum = centre, component face of PCB.
 Run with Python 3.12 and cadquery 2.6.1. Y+ points to the USB connector.
 """
 import cadquery as cq
@@ -16,6 +16,8 @@ K = 'Print/02_Caps/'
 WIDTH, DEPTH, PCB_H = 190.,85.,1.60
 MX = [-75,-50,-25,25,50,75]
 KY,SY = 5.50,-23.50
+ESC = (-73.5,29.0)
+KEYS = [(x,KY) for x in MX]+[ESC]
 HOLES = [(x,y) for x in (-89,-35,35,89) for y in (-36.5,36.5)]
 TOP, CEIL, BASE, FLOOR = 11.,9.,-10.8,-8.2
 RIM, LIP = -.50,-.35
@@ -89,7 +91,11 @@ def trim_lines():
         (.94,[(90,-7),(90,-13),(69,-34),(31,-34)])]
     bits=[]
     for side in (-1,1):
-        for width,pts in guides:
+        for idx,(width,pts) in enumerate(guides):
+            if side<0 and idx==0:
+                pts=[(10,26.34),(17,26.34),(22.66,32),(54,32),(58,28)]
+            if side<0 and idx==1:
+                continue
             profile=LineString([(side*x,y) for x,y in pts]).buffer(width/2,quad_segs=5,cap_style=1,join_style=1)
             bits.append(poly(list(profile.exterior.coords)[:-1],TOP-LINE_DEPTH,TOP+.20))
     return many(bits)
@@ -114,12 +120,12 @@ def lid():
     cover=button_access(cover).cut(trim_lines())
     cover=cover.union(many([boss(x,y) for x,y in HOLES]))
     # Collars around the switches, terminate above PCB traces
-    cover=cover.union(many([rnd(23.1,23.1,4.1,CEIL+.1,3.60,x,KY) for x in MX]))
+    cover=cover.union(many([rnd(23.1,23.1,4.1,CEIL+.1,3.60,x,y) for x,y in KEYS]))
     # front rail braces roof, clears the fader and the jumpers
     cover=cover.union(rnd(172,1.8,3.65,9.1,.80,0,-10.7))
-    for x in MX:
+    for x,y in KEYS:
         opening=loft([(20.4,20.4,2.25,3),(20.4,20.4,2.25,TOP-.52),(21.84,21.84,2.97,TOP+.2)])
-        cover=cover.cut(opening.translate((x,KY,0)))
+        cover=cover.cut(opening.translate((x,y,0)))
     slot=loft([(123.,4.8,1.2,CEIL-.4),(123.,4.8,1.2,TOP-.42),(124.24,6.04,1.82,TOP+.2)])
     return cover.cut(slot.translate((0,SY,0)))
 # build caps in actual position, stem top touches inner face at zero
@@ -138,6 +144,8 @@ def key(spec):
 def knob(spec):
     thick=TYPES[spec][-1]
     h=rnd(24,12.4,0,7.2,3.15).faces('>Z').edges().chamfer(.80)
+    # Nine transverse, round-ended grooves. Flat print islands remain coplanar.
+    h=h.cut(many([rnd(.88,8.4,6.70,7.30,.42,i*2.30,0) for i in range(-4,5)]))
     h=h.cut(rnd(18.88,thick,-.1,4.3))
     return h.faces('<Z').edges().chamfer(.24)
 def parts():
@@ -165,7 +173,7 @@ def assembly(low,top):
         ass.add(sh(o),name=name,color=cq.Color(*col))
     board=rnd(WIDTH,DEPTH,-PCB_H,0,4)
     board=board.cut(many([rod(3.3,-2,.1,x,y) for x,y in HOLES]))
-    add(board,'R2_PCB_envelope',(.08,.32,.21))
+    add(board,'v11_PCB_envelope',(.08,.32,.21))
     # Values in linear RGB for STEP export
     navy=(.01444,.03071,.05448)
     add(low,'Shell_base',navy)
@@ -174,10 +182,12 @@ def assembly(low,top):
     def tint(rgb):
         channels=[int(rgb[i:i+2],16)/255 for i in (0,2,4)]
         return tuple(((v+.055)/1.055)**2.4 if v>.04045 else v/12.92 for v in channels)+(.61,)
+    for i,(x,y) in enumerate(KEYS):
+        c=tint('D2DBE7') if i==6 else tint('9755FA' if not i else ('FA5478' if i==5 else '6CC7E9'))
+        add(key('C').translate((x,y,STEM_Z)),'MX_'+str(i+1),c)
+        add(rnd(15.6,15.6,0,5.6,.6,x,y).union(rnd(13.1,13.1,5.5,10.8,.6,x,y)).cut(rod(6.25,6,11,x,y)),'Switch_space_'+str(i+1),(.22,.26,.35))
     for i,x in enumerate(MX):
-        c=tint('9755FA' if not i else ('FA5478' if i==5 else '6CC7E9'))
-        add(key('C').translate((x,KY,STEM_Z)),'MX_'+str(i+1),c)
-        add(rnd(15.6,15.6,0,5.6,.6,x,KY).union(rnd(13.1,13.1,5.5,10.8,.6,x,KY)).cut(rod(6.25,6,11,x,KY)),'Switch_space_'+str(i+1),(.22,.26,.35))
+        add(rnd(6.0,2.4,.05,2.5,.6,x,-6.5),'R_'+str(i+2),(.48,.66,.82))
     add(knob('C').translate((0,SY,KNOB_BASE)),'Fader_9T',(.5089,.2051,.9131))
     add(rnd(128,8.4,0,8,0,0,SY),'ALPS_space',(.36,.4,.46))
     add(rnd(18.50,1.50,12.2,16.2,0,0,SY).union(rnd(8,1.5,8,12.5,0,0,SY)),'Lever_space',(.46,.5,.55))

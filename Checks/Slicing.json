@@ -1,0 +1,65 @@
+{
+  "Fader_9T_C.stl": {
+    "nozzle": "0.2",
+    "return": 0,
+    "layer": 0.1,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 25.9,
+    "triangles": 7140
+  },
+  "MX_1U_C.stl": {
+    "nozzle": "0.2",
+    "return": 0,
+    "layer": 0.1,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 15.0,
+    "triangles": 2912
+  },
+  "Seven_MX_C.3mf": {
+    "nozzle": "0.2",
+    "return": 0,
+    "layer": 0.1,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 84.5,
+    "triangles": 20384
+  },
+  "Six_MX_C.3mf": {
+    "nozzle": "0.2",
+    "return": 0,
+    "layer": 0.1,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 72.5,
+    "triangles": 17472
+  },
+  "01_Tray.stl": {
+    "nozzle": "0.4",
+    "return": 0,
+    "layer": 0.2,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 100.7,
+    "triangles": 9908
+  },
+  "02_Lid.stl": {
+    "nozzle": "0.4",
+    "return": 0,
+    "layer": 0.2,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 115.7,
+    "triangles": 22668
+  },
+  "03_Button_tool.stl": {
+    "nozzle": "0.4",
+    "return": 0,
+    "layer": 0.2,
+    "status": "Success.",
+    "warning": "",
+    "minutes": 7.2,
+    "triangles": 1616
+  }
+}
