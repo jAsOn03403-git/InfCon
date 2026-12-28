@@ -18,7 +18,7 @@ static const uint8_t keyboard[]={
     0x15,0, 0x25,1, 0x75,1, 0x95,8, 0x81,2,
     0x95,1, 0x75,8, 0x81,1,          // constant byte
     0x19,0, 0x29,0x65, 0x15,0, 0x25,0x65,
-    0x75,8, 0x95,PULSE_KEYS, 0x81,0, 0xC0
+    0x75,8, 0x95,INFCON_KEYS, 0x81,0, 0xC0
 };
 static const uint8_t mouse[]={TUD_HID_REPORT_DESC_MOUSE()};
 static const uint8_t config[]={
@@ -36,14 +36,14 @@ uint16_t const *tud_descriptor_string_cb(uint8_t i,uint16_t lang) {
     unsigned len=1;
     if(i==0)desc[1]=0x0409;
     else {
-        const char *s=i==1?"Pulse":"Pulse 06 v1.1 + Esc";
+        const char *s="InfCon";
         len=strlen(s);for(unsigned k=0;k<len;++k)desc[k+1]=s[k];
     }
     desc[0]=(TUSB_DESC_STRING<<8)|(2+2*len);return desc;
 }
-static uint8_t reports[PULSE_REPORT_LEN];
+static uint8_t reports[INFCON_REPORT_LEN];
 _Static_assert(sizeof reports<=CFG_TUD_HID_EP_BUFSIZE, "USB payload");
-_Static_assert(sizeof pins==PULSE_KEYS && sizeof keys==PULSE_KEYS,"key count");
+_Static_assert(sizeof pins==INFCON_KEYS && sizeof keys==INFCON_KEYS,"key count");
 static bool refresh=true;
 static Slider slider;
 void tud_mount_cb(void){refresh=true;slider.initialized=false;}
@@ -67,8 +67,8 @@ int main(void){
         busy_wait_at_least_cycles(105);
     }
     sleep_us(400);
-    Switch k[PULSE_KEYS]={0};uint8_t sent=0;
-    for(int i=0;i<PULSE_KEYS;++i){gpio_init(pins[i]);gpio_set_dir(pins[i],GPIO_IN);gpio_pull_up(pins[i]);}
+    Switch k[INFCON_KEYS]={0};uint8_t sent=0;
+    for(int i=0;i<INFCON_KEYS;++i){gpio_init(pins[i]);gpio_set_dir(pins[i],GPIO_IN);gpio_pull_up(pins[i]);}
     adc_init();adc_gpio_init(26);adc_select_input(0);
     tusb_init();
     uint32_t last=time_us_32();
@@ -77,7 +77,7 @@ int main(void){
         uint32_t now=time_us_32();if((uint32_t)(now-last)<500)continue;
         last=now;
         uint8_t mask=0;
-        for(int i=0;i<PULSE_KEYS;i++)if(debounce(k+i,!gpio_get(pins[i]),now)){
+        for(int i=0;i<INFCON_KEYS;i++)if(debounce(k+i,!gpio_get(pins[i]),now)){
             mask|=1u<<i;
         }
         pack_keys(reports,keys,mask);

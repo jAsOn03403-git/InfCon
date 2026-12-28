@@ -55,6 +55,8 @@ PASS  Closed, 190 x 85 mm with 4 rounded corners
 PASS  RP2040 UF2. 80 sequential blocks, 2 MB address bounds
 PASS  7 Gerber + separate PTH/NPTH, no paste files
 PASS  ZIP CRC
-Gerber ZIP SHA-256  6299c6f627dce6a7ad018f426de25b27380a75b297ccc77d903a57468ffdcbd7
-UF2 SHA-256  c07f32ff035c6b5d0a42bb145110b73a46aec149321322c3b3f182d586bd4bc1
+PASS  InfCon rebrand. Copper, solder masks, board outline and both drill layers match the original release.
+PASS  USB product string, flash image, key pin array and UF2 address sequence.
+Gerber ZIP SHA-256  7c108e7c54a14366798c1adba49412543f52fb01a89f354362747730dbcc5cdf
+UF2 SHA-256  520a5ffeefede66aed148d56e552073affc9fd0e027f8e80bfc87c51381e79ba
 File checks only. No physical fit, factory review or game playtest.

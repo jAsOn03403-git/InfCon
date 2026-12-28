@@ -1,5 +1,5 @@
-** Drc report for Pulse6.kicad_pcb **
-** Created on 2026-12-28T12:05:06+0800 **
+** Drc report for InfCon.kicad_pcb **
+** Created on 2026-12-28T15:33:14+0800 **
 ** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **

@@ -1,1 +1,1 @@
-(sym_lib_table(version 7)(lib(name "Pulse6")(type "KiCad")(uri "${KIPRJMOD}/Pulse6.kicad_sym")(options "")(descr "Pulse 06")))
+(sym_lib_table(version 7)(lib(name "InfCon")(type "KiCad")(uri "${KIPRJMOD}/InfCon.kicad_sym")(options "")(descr "InfCon")))

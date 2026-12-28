@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "PULSE 06   /   USB rhythm controller + Esc")
+		(title "InfCon   /   USB rhythm controller + Esc")
 		(rev "1.1")
 	)
 	(layers
@@ -111,7 +111,7 @@
 	(net 30 "LED_J")
 	(net 31 "LED_K")
 	(net 32 "LED_L")
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "00e7c995-a37d-58cc-9e38-75cc5b2676de")
 		(at 84.19 84.33)
@@ -219,7 +219,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "189f8783-0a85-5b9a-9fe7-cec682fc8ffd")
 		(at 125 104)
@@ -348,7 +348,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:LED_234_MX"
+	(footprint "InfCon:LED_234_MX"
 		(layer "F.Cu")
 		(uuid "1983e1fd-a1b7-51d5-9e4b-de961bbbf78f")
 		(at 25 109.08)
@@ -445,7 +445,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "2630b574-bccc-529f-bf0d-083bd387f119")
 		(at 26.5 80.5)
@@ -574,7 +574,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "2c90a9e1-a2bb-5a89-a745-2ba6e22fa568")
 		(at 25 104)
@@ -703,7 +703,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "3109a28a-81c7-52ee-b37c-f6ed0157283f")
 		(at 150 116)
@@ -811,7 +811,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "334c0477-f133-5df8-b632-6c5c0568572a")
 		(at 175 116)
@@ -919,7 +919,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "3da5cf2b-6185-55fd-ab8c-25ef42f37d07")
 		(at 25 116)
@@ -1027,7 +1027,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Map_3x2"
+	(footprint "InfCon:Map_3x2"
 		(layer "F.Cu")
 		(uuid "3e2b9a7a-c7d6-5ff6-9dc6-654a99049e56")
 		(at 24 133)
@@ -1171,7 +1171,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:LED_234_MX"
+	(footprint "InfCon:LED_234_MX"
 		(layer "F.Cu")
 		(uuid "6c4326cb-4521-5fa3-8c9c-3f71c8459f33")
 		(at 175 109.08)
@@ -1268,7 +1268,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "6c71461d-d7e4-525c-a6bd-7070329b24bf")
 		(at 50 116)
@@ -1376,7 +1376,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "77abb9ed-f086-5ff9-8621-43ea26e6c5db")
 		(at 150 104)
@@ -1505,7 +1505,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Fader_100_AB"
+	(footprint "InfCon:Fader_100_AB"
 		(layer "F.Cu")
 		(uuid "8bc244fe-e3ba-5b2e-aeac-58d6560b407e")
 		(at 100 133)
@@ -1685,7 +1685,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:LED_234_MX"
+	(footprint "InfCon:LED_234_MX"
 		(layer "F.Cu")
 		(uuid "8c081ad2-e0d2-515a-9178-bf4b00d6b417")
 		(at 125 109.08)
@@ -1782,7 +1782,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "98a2974f-6a50-53dc-9daf-fcceaa6c6885")
 		(at 75 104)
@@ -1911,7 +1911,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:LED_234_MX"
+	(footprint "InfCon:LED_234_MX"
 		(layer "F.Cu")
 		(uuid "a18c0e9e-c206-5bf9-846c-f8207572007a")
 		(at 150 109.08)
@@ -2008,7 +2008,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "a3e56dde-329e-52c8-b730-c20d9640af2b")
 		(at 11 146)
@@ -2093,7 +2093,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "aba7204e-45b0-5dba-9424-b737817b0b9f")
 		(at 65 146)
@@ -2178,7 +2178,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "ada19efa-e422-513d-9f0a-5504d606832b")
 		(at 75 116)
@@ -2286,7 +2286,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:LED_234_MX"
+	(footprint "InfCon:LED_234_MX"
 		(layer "F.Cu")
 		(uuid "bc3208d1-e7d1-5b63-8673-d1e432e8ffa4")
 		(at 50 109.08)
@@ -2383,7 +2383,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Axial_7.62"
+	(footprint "InfCon:Axial_7.62"
 		(layer "F.Cu")
 		(uuid "bdb771fc-7a0a-5e62-91c0-4e2ec1938e48")
 		(at 125 116)
@@ -2491,7 +2491,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "c299bd96-2145-5252-823d-1e17e9a5f3b2")
 		(at 11 73)
@@ -2576,7 +2576,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "cf1942bc-3cc1-5cb2-a41f-b36b393d8a69")
 		(at 189 73)
@@ -2661,7 +2661,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Waveshare_Zero_THT"
+	(footprint "InfCon:Waveshare_Zero_THT"
 		(layer "F.Cu")
 		(uuid "cf833ae8-192c-5ac6-8e62-3310cdbc6504")
 		(at 100 78.91)
@@ -2969,7 +2969,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "d26da085-e069-50eb-8aa6-eb1e6cb41f43")
 		(at 50 104)
@@ -3098,7 +3098,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:MX_5PIN"
+	(footprint "InfCon:MX_5PIN"
 		(layer "F.Cu")
 		(uuid "d4f01555-65d6-5072-b397-08c17b5aa4f2")
 		(at 175 104)
@@ -3227,7 +3227,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:LED_234_MX"
+	(footprint "InfCon:LED_234_MX"
 		(layer "F.Cu")
 		(uuid "dd862129-dc07-5b96-b195-2d07604ca73f")
 		(at 75 109.08)
@@ -3324,7 +3324,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Ceramic_2.54_Alt"
+	(footprint "InfCon:Ceramic_2.54_Alt"
 		(layer "F.Cu")
 		(uuid "e1c629c4-4956-5056-b9fe-e9886db7e490")
 		(at 86.73 88.5)
@@ -3432,7 +3432,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "f498a095-543b-540b-8ebe-1b50a62b3f38")
 		(at 189 146)
@@ -3517,7 +3517,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "fbbd229d-084d-5e09-9194-9208eba6b0b2")
 		(at 135 73)
@@ -3602,7 +3602,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "fce4665e-24f8-5ec6-8fda-b67d085b5d10")
 		(at 65 73)
@@ -3687,7 +3687,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Pulse6:Mount_M3"
+	(footprint "InfCon:Mount_M3"
 		(layer "F.Cu")
 		(uuid "fe95542e-f626-5fbb-af94-7171cfe8e54f")
 		(at 135 146)
@@ -5691,7 +5691,7 @@
 			)
 		)
 	)
-	(gr_text "PULSE  /  06"
+	(gr_text "InfCon"
 		(at 50 75 0)
 		(layer "F.SilkS")
 		(uuid "c925f27a-1350-45a5-85e5-42109f59fe0a")
@@ -6343,7 +6343,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "PULSE 06      /      USB HID      /      REV 1.1"
+	(gr_text "InfCon      /      USB HID      /      REV 1.1"
 		(at 100 95 0)
 		(layer "B.SilkS")
 		(uuid "3f6fd049-536a-4ddc-91db-f7308afe90e5")

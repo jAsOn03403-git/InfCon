@@ -43,7 +43,7 @@
 
 ## 4　刷入固件
 
-按住模块 BOOT，再插 USB 数据线，出现 RPI-RP2 后松开。将 [本版 UF2](../Firmware/Pulse06-v1.1.uf2) 复制到该盘，写入后设备会自动重启。已连接时也可按住 BOOT，短按 RESET 后松开 BOOT。上盖左孔是 BOOT，右孔是 RESET，用打印的小工具轻按。
+按住模块 BOOT，再插 USB 数据线，出现 RPI-RP2 后松开。将 [本版 UF2](../Firmware/InfCon-v1.1.uf2) 复制到该盘，写入后设备会自动重启。已连接时也可按住 BOOT，短按 RESET 后松开 BOOT。上盖左孔是 BOOT，右孔是 RESET，用打印的小工具轻按。
 
 | 输入 | 引脚 | 行为 |
 | --- | --- | --- |
@@ -63,7 +63,7 @@
 
 ## 6　从源码重建
 
-固件使用 Pico SDK 1.5.1、TinyUSB 0.15.0、GNU Arm 13.2.1。准备好含 TinyUSB 的 SDK 并设置 PICO_SDK_PATH。在项目根目录执行以下命令。生成的 build/Pulse6.uf2 在发布包中按版本改名。固件使用原型 USB 标识，仅限个人试验，正式分发设备前需另行取得适用的 VID/PID。
+固件使用 Pico SDK 1.5.1、TinyUSB 0.15.0、GNU Arm 13.2.1。准备好含 TinyUSB 的 SDK 并设置 PICO_SDK_PATH。在项目根目录执行以下命令。USB 产品名为 InfCon。生成的 build/InfCon.uf2 在发布包中按版本改名。固件使用原型 USB 标识，仅限个人试验，正式分发设备前需另行取得适用的 VID/PID。
 
 ```sh
 cmake -S Firmware -B build -DPICO_BOARD=waveshare_rp2040_zero

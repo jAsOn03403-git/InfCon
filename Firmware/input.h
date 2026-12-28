@@ -29,12 +29,12 @@ static inline bool debounce(Switch *k,bool now,uint32_t us){
     return k->down;
 }
 
-#define PULSE_KEYS 7
-#define PULSE_REPORT_LEN (2 + PULSE_KEYS)
+#define INFCON_KEYS 7
+#define INFCON_REPORT_LEN (2 + INFCON_KEYS)
 // Keyboard Input report: modifier, constant padding, seven key usages.
 static inline void pack_keys(uint8_t *out, const uint8_t *codes, uint8_t mask) {
     unsigned next=2;
-    for (unsigned i=0;i<PULSE_REPORT_LEN;++i) out[i]=0;
-    for (unsigned i=0;i<PULSE_KEYS;++i)
+    for (unsigned i=0;i<INFCON_REPORT_LEN;++i) out[i]=0;
+    for (unsigned i=0;i<INFCON_KEYS;++i)
         if (mask & (1u<<i)) out[next++]=codes[i];
 }

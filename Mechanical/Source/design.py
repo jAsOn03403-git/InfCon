@@ -1,4 +1,4 @@
-"""PULSE 06 / v1.1 • print geometry, mm. Datum = centre, component face of PCB.
+"""InfCon / v1.1 • print geometry, mm. Datum = centre, component face of PCB.
 Run with Python 3.12 and cadquery 2.6.1. Y+ points to the USB connector.
 """
 import cadquery as cq
@@ -168,7 +168,7 @@ def case_basic():
     return low,cover
 def assembly(low,top):
     # editable, separate components; the PCB is a drill datum, not a manufacturing model
-    ass=cq.Assembly(name='PULSE_06')
+    ass=cq.Assembly(name='InfCon')
     def add(o,name,col):
         ass.add(sh(o),name=name,color=cq.Color(*col))
     board=rnd(WIDTH,DEPTH,-PCB_H,0,4)
@@ -199,7 +199,7 @@ def assembly(low,top):
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/'assy.step'
         ass.export(str(p))
-        Path('CAD/Pulse06_assembly.step').write_bytes(p.read_bytes())
+        Path('CAD/InfCon_assembly.step').write_bytes(p.read_bytes())
 if __name__=='__main__':
     parts()
     low,cover=case_basic()

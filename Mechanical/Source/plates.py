@@ -10,7 +10,7 @@ rels="""<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schem
 def write(dst,items):
     child=et.SubElement
     root=et.Element('model',{'unit':'millimeter','xml:lang':'en-US','xmlns':'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'})
-    child(root,'metadata',name='Title').text='PULSE 06  /  '+Path(dst).stem
+    child(root,'metadata',name='Title').text='InfCon  /  '+Path(dst).stem
     res=child(root,'resources')
     mat=child(res,'basematerials',id='1')
     volume=0

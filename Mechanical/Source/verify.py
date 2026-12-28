@@ -9,7 +9,7 @@ notes=[]
 def note(s):
     print(s,flush=True)
     notes.append(s)
-board=Path('../KiCad/Pulse6.kicad_pcb')
+board=Path('../KiCad/InfCon.kicad_pcb')
 text=board.read_text(encoding='utf8')
 expected={'SW'+str(i+1):(x,37.) for i,x in enumerate((20,45,70,120,145,170))}
 expected['SW7']=(21.5,13.5)
