@@ -1,0 +1,3 @@
+PASS  Stationary ADC with +/-7 LSB ripple and startup at mid-stroke
+PASS  Direction, HID clamp and draining queued motion in both directions
+PASS  Six simultaneous presses, 4 ms debounce and timer wrap

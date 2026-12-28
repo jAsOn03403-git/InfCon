@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulse 06 ｜ 键鼠联调</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8efed;color:#152f36;font:16px/1.65 "Microsoft Yahei",sans-serif}main{max-width:920px;padding:4vh 24px;margin:auto}
+header,.stats,.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+b{font-size:14px;letter-spacing:2px;color:#006556}h1{font-size:clamp(24px,4vw,36px);margin:7px 0}p{color:#415e63;margin:5px 0 22px}article{background:#12323b;color:white;border-radius:16px;padding:clamp(12px,4vw,44px);box-shadow:0 6px 18px #15332a15}
+.keys{display:grid;grid-template-columns:repeat(3,1fr) .55fr repeat(3,1fr);gap:clamp(4px,1vw,15px);margin:24px 0 32px}kbd{border:2px solid #86aaa9;border-radius:9px;display:grid;place-items:center;aspect-ratio:1;font:bold clamp(18px,3vw,32px) monospace;box-shadow:0 5px 0 #071e23}kbd:nth-child(4){grid-column:5}kbd.done{border-color:#61ebc8}kbd.hit{transform:translateY(3px);background:#61ebc8;color:#12323b;box-shadow:none}
+#rail{background:linear-gradient(to right,#456771 49.8%,white 49.8% 50.2%,#456771 50.2%);height:13px;border-radius:7px;position:relative;margin:32px 8px}
+#cursor{position:absolute;left:50%;top:-14px;background:#ffb17a;border-radius:4px;height:40px;width:16px;transform:translateX(-50%)}
+.stats{font-size:14px;color:#cfe0df}output{font:600 18px monospace;color:white}button{border:1px solid #006556;color:#006556;background:transparent;padding:10px 16px;font:inherit;border-radius:8px;cursor:pointer}button:first-child{background:#006556;color:white}
+.foot{margin:20px 0 14px}small{display:block;color:#476369}#status{font-size:14px}#reset{margin-left:8px}
+</style>
+<main><header><b>PULSE &nbsp; / &nbsp; 06</b><b>USB HID</b></header>
+<h1>六键与横向滑动测试</h1>
+<p>先逐个按键，再同时按住六键。按下时键帽亮起，松开后绿边表示已测到。把推子移至中点，点击“开始测滑动”，再左右推。</p>
+<article>
+<div class="stats"><span>当前按下　<output id="current">0</output> / 6</span><span>最多同按　<output id="peak">0</output> / 6</span><span>已测到　<output id="seen">0</output> / 6</span></div>
+<div class="keys"><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div>
+<div id="rail"><span id="cursor"></span></div>
+<div class="stats"><span>横向累计　<output id="dx">0</output></span><span>纵向累计　<output id="dy">0</output></span><span id="direction">等待滑动</span></div>
+</article><div class="foot"><div><button id="start">开始测滑动</button><button id="reset">清零</button></div><span id="status">按 Esc 退出鼠标锁定</span></div>
+<small>本页离线运行。只统计 S、D、F、J、K、L 与鼠标位移，不区分输入设备。测试时请勿碰普通鼠标或触控板。纵向累计应保持 0。浏览器可能会缩放位移，色块只指示相对运动，不能测量实际行程或 USB 延迟。</small>
+</main><script>
+const by=id=>document.getElementById(id),keys=Array.from(document.querySelectorAll('kbd')),down=new Set,seen=new Set;
+let peak=0,x=0,y=0,active=false,limited=false;
+function render(){
+ for(const k of keys){k.classList.toggle('hit',down.has(k));k.classList.toggle('done',seen.has(k))}
+ peak=Math.max(peak,down.size);by('peak').textContent=peak;by('current').textContent=down.size;by('seen').textContent=seen.size;
+ by('dx').textContent=x;by('dy').textContent=y;
+ by('cursor').style.left=Math.max(0,Math.min(100,50+x/20.48))+'%';
+}
+for(const ev of ['keydown','keyup'])window.addEventListener(ev,e=>{
+ const k=keys.find(item=>'Key'+item.textContent===e.code);if(!k)return;
+ if(ev==='keydown'){down.add(k);seen.add(k)}else down.delete(k);render()
+});
+function clearXY(){x=y=0;by('direction').textContent='等待滑动';render()}
+function stop(){active=limited=false;by('status').textContent='按 Esc 退出鼠标锁定';by('start').textContent='开始测滑动'}
+by('reset').onclick=()=>{peak=0;down.clear();seen.clear();clearXY()};
+by('start').onclick=async()=>{
+ if(active){if(document.pointerLockElement)document.exitPointerLock();stop();return}
+ clearXY();
+ try{await document.body.requestPointerLock()}catch{fallback()}
+};
+function fallback(){active=limited=true;by('start').textContent='结束';by('status').textContent='仅在网页范围内统计鼠标位移'}
+document.addEventListener('pointerlockerror',fallback);
+document.addEventListener('pointerlockchange',()=>{
+ if(!document.pointerLockElement){stop();return}
+ active=true;limited=false;by('status').textContent='正在统计位移，按 Esc 退出';by('start').textContent='结束';
+});
+window.addEventListener('blur',()=>{down.clear();stop();render()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&limited)stop()});
+document.addEventListener('mousemove',e=>{
+ if(!active)return;x+=e.movementX;y+=e.movementY;
+ if(e.movementX)by('direction').textContent=e.movementX>0?'向右 →':'← 向左';render()
+});
+</script></html>

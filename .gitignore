@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.pyc
+*.kicad_prl
+*.lck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-backups/
+.DS_Store
+Thumbs.db

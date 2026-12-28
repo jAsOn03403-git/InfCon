@@ -1,0 +1,44 @@
+PASS  DRC including parity
+PASS  ERC
+PASS  No vias and no SMD pads
+PASS  ADC_X = A1.GP26 C1.1 R1.2
+PASS  +3V3 = A1.3V3 RV1.H
+PASS  UPPER = JP1.2 RV1.A
+PASS  LOWER = JP1.5 RV1.B
+PASS  WIPER = R1.1 JP1.3 JP1.6 RV1.W
+PASS  GND = A1.GND RV1.M C1.2 JP1.1 JP1.4 SW1.2 SW2.2 SW3.2 SW4.1 SW5.1 SW6.1
+PASS  Firmware GPIO map matches board
+PASS  KEY_S = A1.GP29 SW1.1
+PASS  KEY_D = A1.GP28 SW2.1
+PASS  KEY_F = A1.GP27 SW3.1
+PASS  KEY_J = A1.GP4 SW4.2
+PASS  KEY_K = A1.GP3 SW5.2
+PASS  KEY_L = A1.GP2 SW6.2
+PASS  55 PTH and 26 NPTH. Minimum drill 0.90 mm
+PASS  Eight M3 holes
+PASS  Zero headers, 15.24 mm separation, 2.54 mm pitch
+PASS  MX locators x=20
+PASS  MX contacts x=20
+PASS  MX locators x=45
+PASS  MX contacts x=45
+PASS  MX locators x=70
+PASS  MX contacts x=70
+PASS  MX locators x=120
+PASS  MX contacts x=120
+PASS  MX locators x=145
+PASS  MX contacts x=145
+PASS  MX locators x=170
+PASS  MX contacts x=170
+PASS  ALPS RSA0N11S9A0K pin centers 127.5 and 3.8 mm (nominal 3.75, deviation 0.025 per lead). Anchor pitch 82.2 mm
+PASS  PTB100 alternate terminals and anchors (82.5 mm)
+PASS  JP1 links on 5.08 mm centers
+PASS  THT RC 7.62 and 2.54 mm
+PASS  JP1 UPPER fixed to GND, LOWER wiper to X
+PASS  JP1 LOWER fixed to GND, UPPER wiper to X
+PASS  Closed, 190 x 85 mm with 4 rounded corners
+PASS  RP2040 UF2. 81 sequential blocks, 2 MB address bounds
+PASS  7 Gerber + separate PTH/NPTH, no paste files
+PASS  ZIP CRC
+Gerber ZIP SHA-256  45d9e1b7180ea37eeed39ce1e220cec5394a94bdebd001ac655eebee551c1681
+UF2 SHA-256  e7ef50b9ecc18ff7a59549d1fca44c5101bff0019588cc966b325feb24c4cebd
+File checks only. No physical fit, factory review or game playtest.
